@@ -62,6 +62,25 @@ One of them is [anki-prettify](https://github.com/pranavdeshai/anki-prettify).
 The exact CSS an HTML has to be changed on a per-note base under `Tools`, `Manage Note Types`, and
 `Cards` after selecting the corresponding note.
 
+### Bury Sibling Cards
+
+This section is based on the
+[official Anki documentation](https://docs.ankiweb.net/deck-options.html#burying).
+
+Anki can generate multiple cards from the same note, such as forward and backward cards.
+These related cards are called `siblings`.
+To prevent sibling cards from being shown on the same day, navigate to the `Options` of a deck and
+enable the following settings under `Burying`.
+
+- `Bury new siblings` delays other new cards from the same note.
+- `Bury review siblings` delays other review cards from the same note.
+- `Bury interday learning siblings` delays other learning cards that have crossed a day boundary.
+
+Buried cards are automatically hidden until the next day and can also be manually unburied.
+Anki can show other available cards instead, depending on the daily limits.
+This works even if sibling cards are in different decks, as long as they belong to the same note.
+Cards undergoing learning steps within the same day are not buried.
+
 ### Resources
 
 The following are useful resources and (shared) decks for learning various languages with Anki.
