@@ -138,9 +138,17 @@ Another option is to use [OpenAudible](/wiki/openaudible.md).
 This program features various functions to manage Audible audiobooks that include download,
 converting and splitting.
 
-[SpotiFLAC](https://github.com/afkarxyz/SpotiFLAC) is a software that is able to download Spotify
-tracks, albums, artists and playlists as `.flac`-files from Tidal, Qobuz, Amazon Music and Deezer.
-An account on any of these services – or any account at all – is not required.
+[MusicGrabber](/wiki/musicgrabber.md) is a self-hostable alternative for searching and downloading
+music from multiple sources, including lossless `.flac` files via Monochrome.
+It can import public Spotify playlists without a streaming account.
+
+[SpotiFLAC](https://github.com/afkarxyz/SpotiFLAC) was a software for downloading Spotify
+tracks, albums, artists and playlists as `.flac` files from other streaming services without an
+account.
+The original project was discontinued in October 2026 after a legal notice from Spotify, and its
+public repositories were removed.
+Downloads no longer work reliably because external providers can be unavailable, although some
+existing versions or unofficial forks may still work.
 
 ## Digitalizing and Analyzing Physical Mediums
 
