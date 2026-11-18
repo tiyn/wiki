@@ -12,11 +12,18 @@ There are some alernative frontends and modifications available for Discord.
 - [BetterDiscord](/wiki/betterdiscord.md) is a modification for Discord on
   [Linux-based systems](/wiki/linux.md), which changes an existing installation of Discord.
   It supports a wide range of plugins and themes.
-- [Vencord](/wiki/vencord.md) is a standalone custom Discord App.
+- [Vencord](/wiki/vencord.md) is a standalone custom Discord App for [Linux](/wiki/linux.md) and
+  [Windows](/wiki/windows.md) systems.
   It supports a wide range of plugins and themes.
-- [Revenge](https://github.com/revenge/revenge-manager) is a standalone client modification of
-  Discord for [Android](/wiki/android.md).
-  It supports a wide range of plugins and themes.
+- [Revenge](https://github.com/revenge-mod/revenge-manager) is a client modification of Discord
+  for [Android](/wiki/android.md) that supports plugins and themes.
+  It is now in maintenance mode, with further development continuing in Valenced.
+- [Kettu](https://codeberg.org/cocobo1/Kettu) is another Discord client modification for Android.
+  It supports plugins and themes and was previously used as an alternative.
+  In the mean time it has been replaced by Valenced.
+- [Valenced](https://github.com/Valenced/valenced) is a newer Discord client modification for Android.
+  It supports plugins and themes and can be installed using the
+  [Valenced Manager](https://github.com/Valenced/valenced-manager).
 
 ## Usage
 

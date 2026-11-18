@@ -1,6 +1,7 @@
 # Vencord
 
-[Vencord](https://vencord.dev/) is an unofficial [Discord](/wiki/discord.md) client mod which
+[Vencord](https://vencord.dev/) is an unofficial [Discord](/wiki/discord.md) client mod for
+[Windows](/wiki/windows.md) and [Linux-based](/wiki/linux.md) systems which
 allows the user to add various functionality through plugins and new themes.
 Unlike [BetterDiscord](/wiki/betterdiscord.md) it is a standalone client and does not need the
 official Discord client installed.

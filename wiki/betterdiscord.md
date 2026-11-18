@@ -3,7 +3,8 @@
 [BetterDiscord](https://betterdiscord.app) is an unofficial extension to
 [Discord](/wiki/discord.md) which allows to add various functionality through plugins and new
 themes.
-It is not a standalone client.
+It is not a standalone client and has to be installed on top of the official client.
+It is available on [Windows](/wiki/windows.md), macOS and [Linux-based](/wiki/linux.md) systems.
 
 ## Setup
 
