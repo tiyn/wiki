@@ -1,26 +1,29 @@
 # FIDO2
 
-[FIDO2](https://fidoalliance.org/fido2/) is an initiative to enforce multi-factor-authentication.
+[FIDO2](https://fidoalliance.org/fido2/) is a set of standards for public-key-based authentication.
+It can be used for [multi-factor authentication](/wiki/multi-factor_authentication.md) or
+passwordless sign-in.
 
 ## Setup
 
-For FIDO2 to work usually the package `libfido2` can be installed which will include the basic
-setups.
+On [Linux](/wiki/linux.md), [libfido2](https://github.com/Yubico/libfido2) provides libraries and
+command-line tools for interacting with FIDO2 security keys.
+It is not required for all FIDO2 applications.
 
 ## Usage
 
 This section addresses various features of FIDO2.
 
-### Use FIDO2 Security Keys on Android
+### FIDO2 Security Keys on Android
 
-On [Android](/wiki/android.md), [Authnkey](/wiki/android/authnkey.md) helps compatible FIDO2
-security keys work with passkeys over NFC or USB, including PIN verification and stored passkeys.
-It also works without Google Play Services and requires Android 14 or newer.
+On [Android](/wiki/android.md#multi-factor-authentication), [Authnkey](/wiki/android/authnkey.md)
+can be used for passkey authentication with compatible FIDO2 security keys over NFC or USB.
 
-### Manage FIDO2 Security Keys on Android
-
-On [Android](/wiki/android.md) compatible FIDO2 security keys can be managed using the
-[Token2 Companion App](/wiki/android/token2_companion.md).
+The [Token2 Companion App](/wiki/android/token2_companion.md) can be used to manage compatible
+security keys, including their FIDO2 settings and stored passkeys.
+On supported keys, it can also manage TOTP profiles stored on the key and generate one-time codes
+when the key is connected over NFC or USB.
+TOTP is an additional feature of some security keys and not part of the FIDO2 standard.
 
 ### Use FIDO2 on Linux with DM-Crypt
 

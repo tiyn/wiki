@@ -155,18 +155,10 @@ Further information is available in the
 
 ### Multi-Factor Authentication
 
-[Multi-factor authentication](/wiki/multi-factor_authentication.md) can easily be set up on android
-systems.
-For this the arguably most used app is
-[Google Authenticator](https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=de&gl=US).
-A free and open-source alternative for it is FreeOTP+.
-This app is available at [F-Droid](/wiki/android/f-droid.md) as
-[FreeOTP+](https://f-droid.org/de/packages/org.liberty.android.freeotpplus/) and on
-[Google Play Store](#app-store) by the
-[same name](https://f-droid.org/de/packages/org.liberty.android.freeotpplus/).
-
-For compatible [FIDO2 security keys](/wiki/fido2.md) the
-[Token2 Companion App](/wiki/android/token2_companion.md) can be used.
+On Android, [multi-factor authentication](/wiki/multi-factor_authentication.md) can be set up using
+an authenticator app or a hardware security key.
+For available apps and further information, see the
+[corresponding](/wiki/multi-factor_authentication.md).
 
 ### Android-based Operating Systems
 
