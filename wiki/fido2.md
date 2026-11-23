@@ -8,7 +8,10 @@ passwordless sign-in.
 
 On [Linux](/wiki/linux.md), [libfido2](https://github.com/Yubico/libfido2) provides libraries and
 command-line tools for interacting with FIDO2 security keys.
-It is not required for all FIDO2 applications.
+The [fido2-token](/wiki/linux/fido2-token.md) entry describes how to
+[set up](/wiki/linux/fido2-token.md#set-a-fido2-pin) and
+[reset](/wiki/linux/fido2-token.md#reset-a-fido2-security-key) a security key.
+Not all FIDO2 applications require libfido2.
 
 ## Usage
 

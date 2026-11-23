@@ -220,15 +220,11 @@ created in the previous step (for example `/root/key.bin`).
 
 ### Use FIDO2 to Unlock a Volume
 
-This guide will add a FIDO2 stick as a keyslot for a given volume.
-
-To use a FIDO2-Stick on [Linux-based systems](/wiki/linux.md) with
-[DM-Crypt](/wiki/linux/dm-crypt.md) first set up the FIDO2 stick and add it to the encrypted
-volume.
+This guide adds a [FIDO2](/wiki/fido2.md) security key to an encrypted volume.
+First, [set up the key with fido2-token](/wiki/linux/fido2-token.md#set-a-fido2-pin).
+Then enroll the key for the volume and unlock it using the following commands.
 
 ```sh
-ll /dev/hidraw0
-fido2-token -S /dev/hidraw0
 sudo systemd-cryptenroll --fido2-device=auto /dev/nvme0n1p1
 sudo cryptsetup open --token-only /dev/nvme1n1p2 test
 ```
@@ -240,10 +236,10 @@ button on the FIDO 2 stick and  `--fido2-with-user-verification=no` disables the
 verification.
 
 Next the hooks in the file `/etc/mkinitcpio.conf` need to be changed.
-It is recommended to set up [Plymouth]() so that the login screen is clean.
+It is recommended to set up [Plymouth](/wiki/linux/plymouth.md) so that the login screen is clean.
 Switch `udev` and other `HOOKS` to `systemd`.
 
-Next remove the [UDEV rules](/wiki/linux/systemd.md) for USB decryption in `FILES`.
+Next remove the [UDEV rules](/wiki/linux/systemd.md) for [USB decryption](#creatingadd-a-usb-decryption-key) in `FILES`.
 For this switch `udev keymap consolefont encrypt` to `systemd sd-vconsole sd-encrypt`.
 
 Then the file `/boot/loader/entries/arch.conf` and `/boot/loader/entries/arch-fallback.conf` needs
