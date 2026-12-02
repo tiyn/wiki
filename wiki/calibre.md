@@ -50,6 +50,15 @@ This section focuses on the basic usage of calibre's desktop version.
 A plugin by a third party can be added by selecting a `.zip` archive – usually named
 `<plugin name>_plugin.zip` – under Preferences, Plugins, Load plugin from file.
 
+#### Adding a Custom Column
+
+Additional metadata fields can be added under `Preferences` and `Add your own columns`.
+By pressing the plus button a new column can be added for which the `Lookup name`, `Column heading`
+and `Column type` can be set as needed.
+The column can be referenced in searches and templates by its lookup name with a `#` prefix.
+After the changes have been applied via `Apply` calibre has to be restarted.
+The new field can then be accessed when editing the metadata of a book.
+
 #### Exporting Books
 
 Books can be exported by selecting them and pressing `Save to disk`.
