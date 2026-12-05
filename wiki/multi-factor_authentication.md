@@ -39,3 +39,9 @@ As TOTP codes depend on the current time, even a small discrepancy can invalidat
 
 Enable automatic date and time synchronization on that device, then wait for a new code and try
 again.
+
+### Unable to Remove an Authenticator App on Amazon
+
+When removing a registered authenticator app on [Amazon](/wiki/amazon.md), an error may occur.
+The procedure for resolving this issue is described in the
+[corresponding section](/wiki/amazon.md#unable-to-remove-an-authenticator-app).
