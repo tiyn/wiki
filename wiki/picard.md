@@ -69,3 +69,33 @@ $num(%tracknumber%,$if($gt($len(%totaltracks%),2),$len(%totaltracks%),2))._
 %album%), ,_)_
 $num(%tracknumber%,$if($gt($len(%totaltracks%),2),$len(%totaltracks%),2))
 ```
+
+## Troubleshooting
+
+This section will focus on errors and the fixing of errors of Picard.
+
+### `iTunes CDDB 1` Tag Reappears after Deletion
+
+When tagging `.mp3` files the `iTunes CDDB 1` tag may reappear after deleting it, saving the files
+and reopening them in Picard.
+A possible cause can be found in the
+[ID3 tag handling of Picard](https://github.com/metabrainz/picard/blob/master/picard/formats/id3.py).
+The tag `itunes_cddb_1` can be read from both the `COMM` (comment) and `TXXX` (user-defined text)
+ID3 frames and is written as `COMM:iTunes_CDDB_1`.
+However, the regular deletion of `itunes_cddb_1` may only remove `TXXX:iTunes_CDDB_1` and leave the
+comment frame intact.
+
+To fix this navigate to `Options`, `Options` and `Scripting`.
+Create a new tagging script (not a file naming script) as described in the
+[Picard documentation](https://picard-docs.musicbrainz.org/en/latest/config/options_scripting.html).
+Use the following script.
+
+```
+$delete(itunes_cddb_1)
+$delete(comment:iTunes_CDDB_1)
+$delete(_id3:COMM:iTunes_CDDB_1)
+```
+
+Afterward select the affected files, right-click them and select the created script under
+`Run Scripts`.
+Save the files using `Ctrl+S` and reopen them in Picard to verify that the tag is no longer present.
