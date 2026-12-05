@@ -112,6 +112,13 @@ The following add-ons add information to online shops.
   It can give shops, vendors and products a trust score which can be used as an alternative to
   reviews, which might be fake.
 
+### Delete Cookies for a Specific Website
+
+To delete the cookies and site data of a specific website navigate to `about:preferences#privacy`
+and under `Cookies and Site Data` click `Manage Data`.
+Search for the according website, select it and click `Remove Selected`.
+Then click `Save Changes` and confirm the removal.
+
 ### Add a new search engine
 
 You can add a new search engine with the add-on `Add custom search engine`.
@@ -331,3 +338,12 @@ This can result in a light themed file picker despite all other programs on the 
 To fix this simply navigate to `about:config` and – if not already existing – create the value for
 `ui.systemUsesDarkTheme` and set it to `1`.
 This should immediately and without rebooting switch the file picker to use dark mode.
+
+### Login Problems with Multi-Account Containers
+
+When using `Firefox Multi-Account Containers` it is possible that the login page of a website is not
+loaded correctly due to old cookies—for example after an update of the authentication service.
+If the login works in a new container created by `Temporary Containers` this may be the cause.
+To fix this [delete the cookies and site data](#delete-cookies-for-a-specific-website) of the
+affected website as well as that of its authentication service and try to log in again.
+For this the add-on does not have to be disabled.
