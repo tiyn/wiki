@@ -17,14 +17,27 @@ it.
 
 ### Configuration
 
-By default, Whisper CLI does not feature a global default model path.
-If not model path is given as shown in the [basic usage section](#basic-usage) the path
-`./models/ggml-base.en.bin` will be used.
-The behavior can not be changed using configuration of the program, but a simple alias can set a
-default path as shown below.
+By default, Whisper CLI does not provide a global default model path.
+If no model path is specified, `./models/ggml-base.en.bin` will be used.
+
+A custom default model path can be defined using a [shell](/wiki/linux/shell.md) alias.
+
+It is recommended to store model files in `~/.local/share/whisper-cli/`.
+
+The following example defines an alias using the German Large V3 Turbo model with Q5_0 quantization.
+The model path can be adjusted to use any other compatible model.
 
 ```sh
-alias whisper="whisper-cli -m ~/.config/whisper-cli/ggml-large-v3-turbo-german-q5_0.bin"
+alias whisper="whisper-cli -m ~/.local/share/whisper-cli/ggml-large-v3-turbo-german-q5_0.bin"
+```
+
+Once the alias has been defined, an audio file can be transcribed without explicitly specifying the
+model path.
+For example, to transcribe a German audio file and save the transcription as a plain text file, run
+the following command.
+
+```sh
+whisper -f audio.mp3 -l de -otxt
 ```
 
 ## Usage
@@ -33,16 +46,28 @@ This section addresses the usage of Whisper CLI.
 
 ### Basic Usage
 
+This section adresses the basic usage.
+However, it is recommended to follow the configuration, which simplifies the commands as shown in
+the [corresponding section](#configuration).
+
 Whisper CLI can be used to transcribe an [audio](/wiki/audio_%28general%29.md) file as shown in the
 following command.
-In this example `<model-path>` is the path to the Whisper model.
+In this example, `<model-path>` is the path to the Whisper model and `<audio-path>` is the path to
+the audio file.
 
 ```sh
-whisper-cli -m <model-path>
+whisper-cli -m <model-path> -f <audio-path>
 ```
 
-Additionally, a `.txt` file can be generated as shown below.
+The language of the audio can be explicitly specified using the `-l` option.
+For example, `-l de` specifies German.
 
 ```sh
-whisper-cli -m <model-path> -otxt
+whisper-cli -m <model-path> -f <audio-path> -l de
+```
+
+Additionally, the transcription can be saved as a plain text (`.txt`) file using the `-otxt` option.
+
+```sh
+whisper-cli -m <model-path> -f <audio-path> -l de -otxt
 ```
