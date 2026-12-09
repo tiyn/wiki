@@ -107,3 +107,48 @@ brpapertoollpr_ql600 -P Brother_QL-600 -d "62mmx12mm"
 
 After setting up the new format it can be selected in the CUPS interface and used with the Brother
 printer it was set up for.
+
+### Printing a Document
+
+A document can be printed using the `lp` command.
+For example a PDF can be printed on a Brother QL-600 using the following command.
+
+```sh
+lp -d Brother_QL-600 label.pdf
+```
+
+If a specific format is to be used it can be given using the `PageSize` option.
+
+```sh
+lp -d Brother_QL-600 -o PageSize=62x29mm label.pdf
+```
+
+## Troubleshooting
+
+This section will focus on errors and the fixing of errors of CUPS.
+
+### Incorrect Scaling of Printed Labels
+
+Especially after updating the system it is possible that labels are printed at a smaller size with
+larger margins even though the document itself has not changed.
+This may be caused by changes to the automatic scaling in `libcupsfilters`.
+To check if the scaling is responsible for this the document can be printed using the following
+command (in this example using a Brother QL-600).
+
+```sh
+lp -d Brother_QL-600 -o print-scaling=none -o fit-to-page=false label.pdf
+```
+
+If the document is printed at the correct size the scaling can be disabled for the printer by
+running the following command.
+
+```sh
+lpoptions -p Brother_QL-600 -o print-scaling=none -o fit-to-page=false
+```
+
+The name of the printer can be retrieved using `lpstat -p`.
+The settings are stored in `~/.cups/lpoptions` and only apply to the selected printer for the
+current user.
+
+After this documents can be printed as described in the [Printing a Document](#printing-a-document)
+section without specifying the scaling options again.
