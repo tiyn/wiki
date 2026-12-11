@@ -130,6 +130,26 @@ commit list.
 Next to `download` a `.tar.gz` file can be downloaded which includes a `PKGBUILD` file.
 Afterward it needs to be [uncompressed](/wiki/linux/tar.md#uncompressing-a-tar-archive).
 
+### Viewing Package Dependencies
+
+The [`pactree`](https://man.archlinux.org/man/pactree.8) command is part of the `pacman-contrib`
+package and can be used to display the dependency tree of an installed package.
+To display the packages that are required by a package, run the following command.
+
+```sh
+pactree <package>
+```
+
+To display the packages that depend on the specified package instead, the `-r` (reverse) option can
+be used.
+
+```sh
+pactree -r <package>
+```
+
+This also displays indirect dependencies and can be useful to determine which packages would be
+affected by the removal of a package.
+
 ### List and Remove Orphaned Packages
 
 Packages that were installed automatically as dependencies may remain on the system after the
@@ -408,6 +428,48 @@ Exec = /bin/bash -c "[[ -f \"/proc/modules\" && ! -d \"/usr/lib/modules/$(uname 
 ## Troubleshooting
 
 This section will focus on errors and the fixing of errors of package managers.
+
+### Error During Updating `breaks dependency`
+
+When updating packages using Pacman or Yay the following error or a similar one may occur.
+
+```txt
+error: failed to prepare transaction (could not satisfy dependencies)
+:: installing <package> (<new-version>) breaks dependency '<package>=<old-version>' required by <dependent-package>
+```
+
+This can happen when an installed package requires a specific version of another package.
+If the error persists after synchronizing the package databases and attempting a full system upgrade
+with `pacman -Syu`, check if the dependent package has a compatible update available.
+
+The following command lists installed packages that are no longer available in the configured
+repositories, such as packages from the AUR or packages removed from the official repositories.
+
+```sh
+pacman -Qm
+```
+
+Using [pactree](#viewing-package-dependencies), check which packages depend on the package that
+prevents the update (in this example `<dependent-package>`).
+
+```sh
+pactree -r <dependent-package>
+```
+
+If the package and all packages depending on it are no longer needed, they can be removed together
+as shown in the following example.
+
+```sh
+sudo pacman -R <dependent-package> <other-dependent-package>
+sudo pacman -Syu
+```
+
+The list of packages to remove has to be adjusted according to the dependency tree.
+If any of them are still needed, wait for a compatible update or rebuild the affected AUR packages
+against the updated dependencies.
+If necessary, temporarily remove the affected AUR packages and reinstall them using Yay after the
+system upgrade.
+Do not bypass dependency checks or perform a partial system upgrade to resolve the error.
 
 ### Error While Building or Updating `lib32-gstreamer`
 
