@@ -1,5 +1,6 @@
 # QPDF
 
+
 [QPDF](https://github.com/qpdf/qpdf) is a free and open-source [command-line](/wiki/linux/shell.md)
 tool and library for processing [PDF](/wiki/pdf.md) files.
 It can be used to split, merge, encrypt and otherwise modify PDF files.
@@ -41,3 +42,30 @@ after flattening.
 
 Further information can be found in the
 [QPDF documentation](https://qpdf.readthedocs.io/en/stable/cli.html#option-flatten-annotations).
+
+### Combining Pages from Multiple PDF Files
+
+Pages from different PDF files can be selected and combined into a new PDF file without rasterizing
+the pages.
+To combine all pages of `file1.pdf` and `file2.pdf` in that order run the following command.
+
+```sh
+qpdf --empty --pages file1.pdf 1-z file2.pdf 1-z -- target.pdf
+```
+
+`1-z` specifies the range from the first to the last page of the respective PDF file.
+Individual pages or other page ranges can also be selected.
+The following example combines the first page of `original.pdf` with all pages of `pages.pdf` and
+saves the result to `finished.pdf`.
+
+```sh
+qpdf --empty --pages original.pdf 1 pages.pdf 1-z -- finished.pdf
+```
+
+This can be useful for retaining the original cover when
+[cleaning up scanned PDF files](/wiki/pdf.md#cleaning-up-scanned-pdf-files).
+As `--empty` starts with an empty document, document-level information such as bookmarks from the
+input files is not retained.
+
+Further information can be found in the
+[QPDF documentation](https://qpdf.readthedocs.io/en/stable/cli.html#page-selection).
