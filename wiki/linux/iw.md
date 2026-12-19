@@ -36,23 +36,31 @@ can be configured.
 
 ### Create a Virtual Wi-Fi Interface on Boot
 
-Instead of
-[creating the temporary interface manually](#create-a-temporary-virtual-wi-fi-interface-manually),
-a [systemd](/wiki/linux/systemd.md#startstopenabledisable-a-service-and-retrieve-its-logs) service
-can create it automatically at every boot.
+[Manually created virtual Wi-Fi interfaces](#create-a-temporary-virtual-wi-fi-interface-manually)
+are reset on boot.
+A systemd service can create them automatically at every boot.
 
-For this, a service file can be created at `/etc/systemd/system/<service-name>` (for example
-`virtual-wifi.service`).
-The interface and mode placeholders correspond to those in the
-[manual creation section](#create-a-temporary-virtual-wi-fi-interface-manually).
+For this, a service file has to be created which needs various variables.
+The existing interface `<existing-interface>` (for example `wlp3s0`) can be identified with the
+following command.
+
+```sh
+iw dev
+```
+
+The additional virtual interface is named `<virtual-interface>` (for example `wlan-virt`), with
+`<mode>` specifying the interface type (for example `managed` for a Wi-Fi client).
 The corresponding `<device-unit>` (for example `sys-subsystem-net-devices-wlp3s0.device`) can be
-determined with the following command.
+determined using the following command.
 
 ```sh
 systemd-escape --path --suffix=device /sys/subsystem/net/devices/<existing-interface>
 ```
 
-```ini
+Finally, the service file can be created at `/etc/systemd/system/<service-name>` (for example
+`virtual-wifi.service`).
+
+```txt
 [Unit]
 Description=Virtual Wi-Fi interface
 Requires=<device-unit>
@@ -75,7 +83,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable <service-name>
 ```
 
-After rebooting, the service and interface can be verified.
+After rebooting, the service and interface can be verified using the following commands.
 
 ```sh
 systemctl status <service-name>
