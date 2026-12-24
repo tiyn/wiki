@@ -1,7 +1,7 @@
 # Neural Network
 
-A neural network – often shortened to NN – is a computational model which is part of so called
-artificial intelligence.
+A neural network – often shortened to NN – is a computational model which is part of so-called
+[artificial intelligence](/wiki/artificial_intelligence.md).
 
 ## Useful Tools
 
