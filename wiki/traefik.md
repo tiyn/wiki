@@ -122,6 +122,46 @@ This ensures access only via https and restricts access via ip and port.
 Change `<service-name>` according to the service you want to publish and `<subdomain>` aswell as
 `<domain>` to the domain you intent to publish the service to.
 
+### Increase the Timeout for Uploads
+
+Especially when using services that handle uploads of large files it can be useful to increase
+the timeout for reading requests.
+By default Traefik (since version 2.11.2) allows 60 seconds to read the entire request including
+its body.
+If an upload (or a chunk of an upload) takes longer than this the connection can be interrupted
+before the entire data has been transferred.
+
+When using the setup described in the [Docker image](/wiki/docker/traefik.md) this can be changed
+in the `data/traefik.yml` file.
+Add the following settings under the existing `websecure` entry in `entryPoints:` while retaining
+the other settings (such as `http:`).
+
+```yml
+entryPoints:
+  websecure:
+    address: :443
+    transport:
+      respondingTimeouts:
+        readTimeout: 600s
+```
+
+This increases the timeout to 10 minutes for requests to all services using this entry point.
+The settings belong to Traefik's static configuration and not to the labels of the proxied
+service or to the `data/config/dynamic.yml` file.
+When using the configuration file the same setting should not be added as a command line argument
+in the `docker-compose.yml` file.
+
+Afterward recreate the Traefik container by running the following command in its docker-compose
+directory.
+Services accessible via Traefik will be temporarily unavailable.
+
+```sh
+docker compose up -d --force-recreate traefik
+```
+
+Further information can be found in the official
+[documentation of entry points](https://doc.traefik.io/traefik/reference/install-configuration/entrypoints/).
+
 ### Restrict Crawling and Expensive Requests for Docker Service
 
 For public services it can be useful to discourage [indexing](/wiki/web_crawling.md) and to rate

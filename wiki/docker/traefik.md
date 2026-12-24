@@ -155,6 +155,10 @@ certificatesResolvers:
         entryPoint: web
 ```
 
+When using services that require longer periods of time for uploads the default timeout can be
+increased as described in the
+[corresponding section](/wiki/traefik.md#increase-the-timeout-for-uploads).
+
 ### data/config/dynamic.yml
 
 In the config replace `<username:htpasswd>` with the output of

@@ -245,3 +245,24 @@ that of the new user.
 
 If the error persists, check the response to the `/login/confirm` request in the network tab of the
 browser's developer tools and the NextCloud application log (`nextcloud.log`).
+
+### Uploading Large Files Fails with HTTP Error 400
+
+When using NextCloud behind a [reverse proxy](/wiki/reverse-proxy.md) uploads of larger files may
+fail with an HTTP status code of `400`.
+In the web server access log the creation of the temporary upload directory (`MKCOL`) may succeed
+with a status code of `201` but the upload of a file chunk (`PUT`) will fail.
+The NextCloud application log (`nextcloud.log`) contains an error similar to the following.
+
+```txt
+Expected filesize of 104857600 bytes but read (from Nextcloud client) and wrote (to Nextcloud storage) 96190464 bytes.
+```
+
+The example shows that a chunk of 100 MiB was expected but only a part of it was transferred.
+When the upload consistently fails after 60 seconds and
+[Traefik](/wiki/traefik.md) is used as the reverse proxy this can be caused by its default timeout
+for reading requests.
+This can be fixed by
+[increasing the timeout in Traefik](/wiki/traefik.md#increase-the-timeout-for-uploads).
+If uploads fail at different times there may also be other causes (e.g. network or storage
+problems).

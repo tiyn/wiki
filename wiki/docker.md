@@ -76,6 +76,28 @@ For this
 [jlesages baseimage-gui container](https://hub.docker.com/r/jlesage/baseimage-gui)
 can be used.
 
+### Execute Commands in Running Containers
+
+Commands can be executed in running Docker containers from the host system using `docker exec`.
+The names of running containers can be found using the command `docker ps`.
+To execute a specific command run the following where `<container-name>` is the name of the
+container and `<command>` the command to be executed inside the container.
+
+```sh
+docker exec <container-name> <command>
+```
+
+For running commands interactively the flags `-it` can be appended after `exec`.
+To open a shell within a container run the following command.
+
+```sh
+docker exec -it <container-name> sh
+```
+
+Depending on the container `bash` can also be used instead of `sh`.
+Commands can now be executed directly within the environment of the container.
+To leave the shell run `exit`.
+
 ### Find the Container and the Mounting Point of a Volume
 
 Sometimes it is unclear which container a volume belongs to.
