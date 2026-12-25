@@ -55,7 +55,7 @@ Before installing new software it is recommended to synchronize the package data
 system.
 
 ```sh
-pacman -Sy
+pacman -Syu
 ```
 
 Afterward, install the desired package by replacing `<package>` with its name.
@@ -67,8 +67,10 @@ pacman -S <package>
 Alternatively both steps can be done simultaneously using the following command.
 
 ```sh
-pacman -Sy <package>
+pacman -Syu <package>
 ```
+
+Do not use `pacman -Sy <package>` as partial upgrades are not recommended.
 
 ### Removing Packages
 
@@ -471,6 +473,34 @@ If necessary, temporarily remove the affected AUR packages and reinstall them us
 system upgrade.
 Do not bypass dependency checks or perform a partial system upgrade to resolve the error.
 
+If Yay tries to install the conflicting packages again, check its list of make dependencies.
+These dependencies are required to build packages and may not be listed by the following command if 
+they are not needed at runtime.
+
+```sh
+pactree -r
+```
+
+Temporarily exclude the AUR package requiring them from the build until compatible dependencies
+are available.
+The packages from the official repositories should still be fully updated.
+
+### Missing Shared Libraries After Updating
+
+After an update a program may fail to start with an error similar to
+`error while loading shared libraries: libexample.so: cannot open shared object file`.
+For a trusted executable, its missing libraries can be displayed using the following command.
+
+```sh
+ldd /usr/bin/<program> | grep 'not found'
+```
+
+Check which package provides the missing library as described in
+[Searching for Packages by File](#searching-for-packages-by-file).
+If no compatible library is available, the affected program may have to be updated or rebuilt
+against the installed version, especially if it is from the AUR.
+Do not create a symbolic link to a different version of the library.
+
 ### Error While Building or Updating `lib32-gstreamer`
 
 If building `lib32-gstreamer` fails with `PTP not supported without Rust compiler`, the Rust
@@ -544,7 +574,44 @@ pacman-key --refresh-keys
 
 The error `the following untracked working tree files would be overwritten` can happen when the
 cache features a changed version of the files used by yay to update the package.
-This can easily be fixed by removing the cache of the corresponding package.
+This can easily be fixed by removing the cache of the corresponding package as described in the
+[following section](#error-while-fetching-you-are-not-currently-on-a-branch).
+
+### Error While Fetching `You are not currently on a branch`
+
+This error can occur when the cached [Git](/wiki/linux/git_%28package%29.md) repository of an AUR
+package is not on a branch (detached HEAD).
+The cache of the affected package can be removed using the following command.
+
+```sh
+rm -rf -- "${XDG_CACHE_HOME:-$HOME/.cache}/yay/<package>"
+yay -Syu
+```
+
+If multiple cached repositories are affected, the entire Yay cache can be removed instead.
+
+```sh
+rm -rf -- "${XDG_CACHE_HOME:-$HOME/.cache}/yay"
+```
+
+This does not remove installed packages but discards cached files and local changes.
+If the build directory was changed, check its location with `yay -Pg`.
+
+### Error While Building an AUR Package
+
+If a build fails due to a change in a dependency, check whether a patch or an updated `PKGBUILD` is
+available on the AUR package page or in the upstream repository.
+If the source code has been extracted already, it can also be patched locally in the `src` directory
+of the package.
+Afterward run the following command from the directory containing the `PKGBUILD` as a regular user.
+
+```sh
+makepkg -esi
+```
+
+The `-e` flag prevents the sources from being extracted again.
+For a reproducible build the patch should be applied in the `prepare()` function of the
+`PKGBUILD`.
 
 ### Python `ModuleNotFoundError: No module named...`
 

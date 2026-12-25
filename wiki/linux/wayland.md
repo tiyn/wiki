@@ -198,3 +198,35 @@ This section addresses problems that can occur when using Wayland and ways to so
 There is a chance that notifications and pop-ups are not displayed correctly at some time when
 using Wayland.
 To fix this the most simple way is to just restart the compositor that is currently used.
+
+### Missing wlroots Library After Updating
+
+If the compositor fails to start after an update with an error about a missing library (e.g.
+`libwlroots-0.19.so`), switch to a TTY using `Ctrl+Alt+F2` and check its dependencies.
+On [Arch Linux](/wiki/linux/arch-linux.md) this can be done as described in
+[Missing Shared Libraries After Updating](/wiki/linux/package_manager/pacman_and_aur.md#missing-shared-libraries-after-updating).
+Additionally a rebuild or update of the compositor may be required so building it again may be
+helpful.
+If the compositor still requires the older library, install the corresponding versioned package
+(e.g. `wlroots0.19`) if it is available in the repositories or the AUR.
+
+### Error While Building wlroots `LIBINPUT_SWITCH_CAMERA_LENS_COVER`
+
+When building wlroots 0.19.3 with libinput 1.33, the following error may occur.
+
+```txt
+error: enumeration value 'LIBINPUT_SWITCH_CAMERA_LENS_COVER' not handled in switch
+```
+
+If an updated package is not available, open `backend/libinput/switch.c` in the extracted sources
+and add the following case to the switch in `switch_type_from_libinput`.
+
+```c
+case LIBINPUT_SWITCH_CAMERA_LENS_COVER:
+    return false;
+```
+
+This ignores the new camera cover switch event.
+Afterward rebuild the package as described in
+[Error While Building an AUR Package](/wiki/linux/package_manager/pacman_and_aur.md#error-while-building-an-aur-package).
+This is a temporary workaround for the older wlroots version.
